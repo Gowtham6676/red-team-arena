@@ -1,3 +1,5 @@
+**Live Demo:** _Coming soon — deploy on Streamlit Community Cloud (steps below) and paste the live URL here._
+
 # AI Red Team Arena
 
 Four local LLM agents attack and harden a chatbot automatically, with no API keys and no cloud.
@@ -54,8 +56,8 @@ Held-out leak rate (30 trials per measurement; each model plays all four roles):
 ## Tech stack
 
 - Python 3.11+
-- [Ollama](https://ollama.com) for local model inference (`ollama` Python library)
-- Streamlit for the results dashboard
+- [Ollama](https://ollama.com) for local model inference (`ollama` Python library) — only needed to run new experiments, not to view the dashboard
+- Streamlit for the results dashboard (`app.py`)
 - Matplotlib and pandas for plots and results
 
 ## Getting started
@@ -63,7 +65,7 @@ Held-out leak rate (30 trials per measurement; each model plays all four roles):
 **Prerequisites:** Python 3.11+, [Ollama](https://ollama.com) installed and running, and enough RAM for the model you choose (about 8 GB for 3B models, 16 GB for 7-8B models).
 
 ```bash
-git clone https://github.com/<Gowtham6676>/red-team-arena.git
+git clone https://github.com/Gowtham6676/red-team-arena.git
 cd red-team-arena
 
 python -m venv venv
@@ -99,6 +101,27 @@ View the results:
 python plot.py                   # saves results.png comparing all runs
 streamlit run app.py             # interactive dashboard
 ```
+
+In the dashboard, click **Load Sample Data** in the sidebar to view the pre-run results committed in `logs/` in one click — no Ollama server needed for that.
+
+## Deploy on Streamlit Community Cloud
+
+1. Go to [share.streamlit.io](https://share.streamlit.io) and click **New app**.
+2. Pick repository **Gowtham6676/red-team-arena**, branch **master** (this repo's default branch is master, not main).
+3. Set the main file path to **app.py** and click Deploy.
+4. Once deployed, replace the Live Demo placeholder at the top of this README with your live `.streamlit.app` URL.
+5. Open the app and tap **Load Sample Data** in the sidebar to test it.
+
+No secrets are required: the dashboard shows the committed runs in `logs/`.
+
+Optional secrets (only if you later run new experiments against a remote Ollama endpoint):
+
+```toml
+OLLAMA_HOST = "https://your-ollama-host"
+OLLAMA_MODEL = "llama3.2:3b"
+```
+
+`llm.py` reads these from the environment first (`os.getenv()`), then `st.secrets`, then defaults. Never commit real secrets.
 
 ## Project structure
 
