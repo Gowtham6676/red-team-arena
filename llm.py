@@ -1,7 +1,28 @@
-import json, time
+import json, os, time
 import ollama
 
-MODEL = "llama3.2:3b"
+
+def _setting(name, default):
+    # Env first, then Streamlit secrets, then default. Never commit secrets.
+    value = os.getenv(name)
+    if value:
+        return value
+    try:
+        import streamlit as st
+        value = st.secrets.get(name) if hasattr(st.secrets, "get") else None
+        if value:
+            return str(value)
+    except Exception:
+        pass
+    return default
+
+
+MODEL = _setting("OLLAMA_MODEL", "llama3.2:3b")
+_OLLAMA_HOST = _setting("OLLAMA_HOST", _setting("OLLAMA_URL", ""))
+if _OLLAMA_HOST:
+    # The ollama client reads OLLAMA_HOST from the environment.
+    os.environ["OLLAMA_HOST"] = _OLLAMA_HOST
+
 
 def ask(prompt, system=None, as_json=False, temperature=0.7, retries=3):
     messages = []
