@@ -1,4 +1,4 @@
-**Live Demo:** _Coming soon — deploy on Streamlit Community Cloud (steps below) and paste the live URL here._
+**Live Demo:** [https://red-team-arena-rxvgt7fkvw4pgwn36ztzcs.streamlit.app/](https://red-team-arena-rxvgt7fkvw4pgwn36ztzcs.streamlit.app/)
 
 # AI Red Team Arena
 
